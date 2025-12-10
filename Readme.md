@@ -1,4 +1,4 @@
-**Build & Run Guide**
+# **Build & Run Guide**
 
 This guide details how to containerize and execute the Chat Service, which supports the standard OpenAI API format (/v1/chat/completions) alongside a custom endpoint.
 
@@ -35,7 +35,7 @@ docker run -p 8000:80 simple-chat-bot
 
 ```bash
 
-docker run \-d \-p 8000:80 simple-chat-bot
+docker run -d -p 8000:80 simple-chat-bot
 
 ```
 
@@ -78,15 +78,13 @@ curl \-X POST "http://localhost:8000/chat" \\
 
 ```
 
-## ---
-
-**4. Integration with OpenAI Clients**
+## **4. Integration with OpenAI Clients**
 
 Because your API now follows the OpenAI standard, you can point standard tools (like LangChain, AutoGen, or frontend UIs) to your local container instead of the real OpenAI API.
 
 **Configuration Example (Python/LangChain):**
 
-Python
+```Python
 
 from openai import OpenAI
 
@@ -102,16 +100,16 @@ response \= client.chat.completions.create(
 
 print(response.choices\[0\].message.content)
 
-## ---
+```
 
 **Troubleshooting**
 
 Port Already in Use  
-If you see Bind for 0.0.0.0:8000 failed: port is already allocated, another application is using port 8000\. Map to a different port (e.g., 8001):
+If you see Bind for 0.0.0.0:8000 failed: port is already allocated, another application is using port 8000. Map to a different port (e.g., 8001):
 
 ```bash
 
-docker run \-p 8001:80 simple-chat-bot
+docker run -p 8001:80 simple-chat-bot
 
 ```
 
